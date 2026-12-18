@@ -4,12 +4,36 @@
 import html, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = (ROOT / 'index.html').read_text(encoding='utf-8')
+PAGES = {'index': (ROOT / 'index.html').read_text(encoding='utf-8'),
+         'sobre': (ROOT / 'sobre.html').read_text(encoding='utf-8')}
 
 # ---------------------------------------------------------------------------
 # Textos soltos da página: (português, inglês, espanhol), no HTML como está no arquivo
 # ---------------------------------------------------------------------------
 T = [
+ # página Sobre e home
+ ('<div class="ola">Redatora Sênior</div>', '<div class="ola">Senior Copywriter</div>', '<div class="ola">Redactora Senior</div>'),
+ ('<p>Desde 2021 escrevo campanhas, CRM, branding e conteúdo pra marcas grandes. Sou formada em Marketing, especialista em Neurociência do Consumidor e médica veterinária.</p>',
+  '<p>Since 2021 I’ve been writing campaigns, CRM, branding and content for big brands. I have a degree in Marketing, a specialization in Consumer Neuroscience and a background in Veterinary Medicine.</p>',
+  '<p>Desde 2021 escribo campañas, CRM, branding y contenido para grandes marcas. Soy graduada en Marketing, especialista en Neurociencia del Consumidor y médica veterinaria.</p>'),
+ ('<title>Sobre | Gabriela Cunha</title>', '<title>About | Gabriela Cunha</title>', '<title>Sobre mí | Gabriela Cunha</title>'),
+ ('<span class="label">Trajetória</span>', '<span class="label">Background</span>', '<span class="label">Trayectoria</span>'),
+ ('<h1>Experiência e formação</h1>', '<h1>Experience and education</h1>', '<h1>Experiencia y formación</h1>'),
+ ('<h2>Prazer, <em>Gabriela</em>.</h2>', '<h2>Nice to meet you, I’m <em>Gabriela</em>.</h2>', '<h2>Un gusto, soy <em>Gabriela</em>.</h2>'),
+ ('<p>Fora do trabalho, gosto de passar um tempo longe das telas. Corro provas de rua, faço canicross com o Mike, meu cachorro, e estou estudando adestramento, que virou mais um jeito de ficar com ele. Em casa ainda tem a Jinx, o Will e o Boris, e sempre um livro por perto pra fechar o dia.</p>',
+  '<p>Outside of work, I like spending time away from screens. I run road races, do canicross with Mike, my dog, and I’m studying dog training, which turned into one more way to spend time with him. At home there’s also Jinx, Will and Boris, and there’s always a book nearby to end the day.</p>',
+  '<p>Fuera del trabajo, me gusta pasar tiempo lejos de las pantallas. Corro carreras de calle, hago canicross con Mike, mi perro, y estoy estudiando adiestramiento canino, que se volvió otra forma de pasar tiempo con él. En casa también están Jinx, Will y Boris, y siempre hay un libro cerca para cerrar el día.</p>'),
+ ('alt="Mike, o cachorro da Gabriela"', 'alt="Mike, Gabriela’s dog"', 'alt="Mike, el perro de Gabriela"'),
+ ('alt="Pilha de livros de cabeceira"', 'alt="A stack of bedside books"', 'alt="Una pila de libros de cabecera"'),
+ ('alt="Gabriela esquiando na neve"', 'alt="Gabriela skiing in the snow"', 'alt="Gabriela esquiando en la nieve"'),
+ ('index.html#projetos">Projetos</a>', 'index.html#projetos">Projects</a>', 'index.html#projetos">Proyectos</a>'),
+ ('index.html#escrita">Escrita</a>', 'index.html#escrita">Writing</a>', 'index.html#escrita">Escritura</a>'),
+ ('>Sobre</a></li>', '>About</a></li>', '>Sobre mí</a></li>'),
+ ('>Mais sobre mim</a>', '>More about me</a>', '>Más sobre mí</a>'),
+ ('<span class="label">Sobre mim</span>', '<span class="label">About me</span>', '<span class="label">Sobre mí</span>'),
+ ('alt="Gabriela correndo numa prova de rua"', 'alt="Gabriela running a road race"', 'alt="Gabriela corriendo una carrera de calle"'),
+ ('alt="Gabriela e o Mike numa trilha"', 'alt="Gabriela and Mike on a trail"', 'alt="Gabriela y Mike en un sendero"'),
+ ('alt="Gabriela em viagem, de frente pra um lago entre montanhas"', 'alt="Gabriela traveling, facing a lake between mountains"', 'alt="Gabriela de viaje, frente a un lago entre montañas"'),
  ('<html lang="pt-BR">', '<html lang="en">', '<html lang="es">'),
  ('<title>Gabriela Cunha | Redatora e Brand Strategist</title>', '<title>Gabriela Cunha | Copywriter and Brand Strategist</title>', '<title>Gabriela Cunha | Redactora y Brand Strategist</title>'),
  ('content="Gabriela Cunha, redatora e brand strategist desde 2021. Branding, performance e conteúdo pra marcas como Itaú, Heinz, Zurich, Oracle e L\'Occitane."',
@@ -18,17 +42,10 @@ T = [
  ('aria-label="Abrir menu"', 'aria-label="Open menu"', 'aria-label="Abrir menú"'),
  ('href="#projetos">Projetos</a>', 'href="#projetos">Projects</a>', 'href="#projetos">Proyectos</a>'),
  ('href="#escrita">Escrita</a>', 'href="#escrita">Writing</a>', 'href="#escrita">Escritura</a>'),
- ('href="#sobre">Sobre</a>', 'href="#sobre">About</a>', 'href="#sobre">Sobre mí</a>'),
  ('href="#contato">Contato</a>', 'href="#contato">Contact</a>', 'href="#contato">Contacto</a>'),
  ('?text=Ol%C3%A1%21+Encontrei+seu+portf%C3%B3lio+e+gostaria+de+conversar.', '?text=Hi%21+I+found+your+portfolio+and+would+like+to+talk.', '?text=%C2%A1Hola%21+Vi+tu+portafolio+y+me+gustar%C3%ADa+conversar.'),
  ('rel="noopener">Vamos conversar</a>', 'rel="noopener">Let\'s talk</a>', 'rel="noopener">Conversemos</a>'),
- ('<div class="ola">Olá!</div>', '<div class="ola">Hi!</div>', '<div class="ola">¡Hola!</div>'),
- ('<h1>Me chamo <span class="hl">Gabriela Cunha</span>.</h1>', '<h1>I\'m <span class="hl">Gabriela Cunha</span>.</h1>', '<h1>Me llamo <span class="hl">Gabriela Cunha</span>.</h1>'),
- ('<p>Redatora desde 2021, formada em <strong>Marketing</strong>, especialista em <strong>Neurociência do Consumidor</strong> e <strong>Médica Veterinária</strong>.</p>',
-  '<p>Copywriter since 2021, with a degree in <strong>Marketing</strong>, a specialization in <strong>Consumer Neuroscience</strong> and a background in <strong>Veterinary Medicine</strong>.</p>',
-  '<p>Redactora desde 2021, graduada en <strong>Marketing</strong>, especialista en <strong>Neurociencia del Consumidor</strong> y <strong>Médica Veterinaria</strong>.</p>'),
  ('href="#projetos">Ver projetos</a>', 'href="#projetos">See projects</a>', 'href="#projetos">Ver proyectos</a>'),
- ('href="#contato">Entrar em contato</a>', 'href="#contato">Get in touch</a>', 'href="#contato">Contactarme</a>'),
  ('alt="Foto de Gabriela Cunha"', 'alt="Photo of Gabriela Cunha"', 'alt="Foto de Gabriela Cunha"'),
  ('<span class="label">Especialidades</span>', '<span class="label">Expertise</span>', '<span class="label">Especialidades</span>'),
  ('<h2>O que eu faço</h2>', '<h2>What I do</h2>', '<h2>Qué hago</h2>'),
@@ -46,7 +63,6 @@ T = [
  ('<h2>Projetos em destaque</h2>', '<h2>Featured projects</h2>', '<h2>Proyectos destacados</h2>'),
  ('<p>Clique em um projeto pra ver as peças, o contexto e a ficha técnica.</p>', '<p>Click a project to see the work, the context and the credits.</p>', '<p>Haz clic en un proyecto para ver las piezas, el contexto y la ficha técnica.</p>'),
  ('<span class="hint">Ver projeto ↗</span>', '<span class="hint">View project ↗</span>', '<span class="hint">Ver proyecto ↗</span>'),
- ('class="more open-case">Ver projeto →</button>', 'class="more open-case">View project →</button>', 'class="more open-case">Ver proyecto →</button>'),
  ('<h3>Ecossistema Itaú · B2C e B2B</h3>', '<h3>Itaú ecosystem · B2C and B2B</h3>', '<h3>Ecosistema Itaú · B2C y B2B</h3>'),
  ('<h3>Campanhas institucionais e KVs</h3>', '<h3>Corporate campaigns and KVs</h3>', '<h3>Campañas institucionales y KVs</h3>'),
  ('<h3>Wyden e Estácio</h3>', '<h3>Wyden and Estácio</h3>', '<h3>Wyden y Estácio</h3>'),
@@ -68,18 +84,24 @@ T = [
  ('alt="Embalagens da Salted"', 'alt="Salted packaging"', 'alt="Empaques de Salted"'),
  ('alt="Governo do Estado de São Paulo"', 'alt="São Paulo State Government"', 'alt="Gobierno del Estado de São Paulo"'),
  ('alt="Obra da exposição O Voo das Andorinhas"', 'alt="Artwork from the O Voo das Andorinhas exhibition"', 'alt="Obra de la exposición O Voo das Andorinhas"'),
- # experiência (bloco compacto no Sobre)
+ # experiência (lista no Sobre)
  ('<h3>Experiência</h3>', '<h3>Experience</h3>', '<h3>Experiencia</h3>'),
- ('<small>Redatora Pleno · Itaú</small>', '<small>Mid-level Copywriter · Itaú</small>', '<small>Redactora semisenior · Itaú</small>'),
- ('<small>Redatora freelancer</small>', '<small>Freelance Copywriter</small>', '<small>Redactora freelance</small>'),
- ('<small>Copywriter e Brand Strategist</small>', '<small>Copywriter and Brand Strategist</small>', '<small>Redactora y Brand Strategist</small>'),
- ('<small>Redatora Pleno freelancer</small>', '<small>Freelance Mid-level Copywriter</small>', '<small>Redactora semisenior freelance</small>'),
- ('<small>Redatora Júnior</small>', '<small>Junior Copywriter</small>', '<small>Redactora junior</small>'),
- ('<span class="year">atual</span>', '<span class="year">current</span>', '<span class="year">actual</span>'),
- ('<span class="year">3 meses</span>', '<span class="year">3 months</span>', '<span class="year">3 meses</span>'),
- ('<span class="year">6 meses</span>', '<span class="year">6 months</span>', '<span class="year">6 meses</span>'),
- ('<span class="year">1 ano e 3 meses</span>', '<span class="year">1 year 3 months</span>', '<span class="year">1 año y 3 meses</span>'),
- ('<h3 style="margin-top:26px">Formação</h3>', '<h3 style="margin-top:26px">Education</h3>', '<h3 style="margin-top:26px">Formación</h3>'),
+ ('<h3>Formação</h3>', '<h3>Education</h3>', '<h3>Formación</h3>'),
+ ('<span class="xp-y">2026 → atual</span>', '<span class="xp-y">2026 → present</span>', '<span class="xp-y">2026 → actual</span>'),
+ ('<span class="xp-y">2022 → atual</span>', '<span class="xp-y">2022 → present</span>', '<span class="xp-y">2022 → actual</span>'),
+ ('<small>Redatora Pleno</small>', '<small>Mid-level Copywriter</small>', '<small>Redactora semisenior</small>'),
+ ('<small>Redatora</small>', '<small>Copywriter</small>', '<small>Redactora</small>'),
+ ('<small>Copywriter e Brand Strategist</small>', '<small>Copywriter and Brand Strategist</small>', '<small>Copywriter y Brand Strategist</small>'),
+ ('<strong>Freelas</strong>', '<strong>Freelance</strong>', '<strong>Freelance</strong>'),
+ ('<em>BSV e Rillet</em>', '<em>BSV and Rillet</em>', '<em>BSV y Rillet</em>'),
+ ('<em>Itaú, Itaú Empresas, Rede e Itaú BBA</em>', '<em>Itaú, Itaú Empresas, Rede and Itaú BBA</em>', '<em>Itaú, Itaú Empresas, Rede e Itaú BBA</em>'.replace(' e Itaú BBA',' y Itaú BBA')),
+ ('<em>TAG, Zoza, Teddy Glow e Salted</em>', '<em>TAG, Zoza, Teddy Glow and Salted</em>', '<em>TAG, Zoza, Teddy Glow y Salted</em>'),
+ ('<em>Zurich, Oracle e SECOM SP</em>', '<em>Zurich, Oracle and SECOM SP</em>', '<em>Zurich, Oracle y SECOM SP</em>'),
+ ('<em>PAIM, Cadastra, L’Occitane, Outpromo, Aconcaia e outros</em>', '<em>PAIM, Cadastra, L’Occitane, Outpromo, Aconcaia and others</em>', '<em>PAIM, Cadastra, L’Occitane, Outpromo, Aconcaia y otros</em>'),
+ ('<strong>Marketing</strong><small>Bacharelado</small>', '<strong>Marketing</strong><small>Bachelor’s degree</small>', '<strong>Marketing</strong><small>Licenciatura</small>'),
+ ('<strong>Neurociência do Consumidor</strong><small>Especialização</small>', '<strong>Consumer Neuroscience</strong><small>Graduate specialization</small>', '<strong>Neurociencia del Consumidor</strong><small>Especialización</small>'),
+ ('<strong>Medicina Veterinária</strong><small>Bacharelado</small>', '<strong>Veterinary Medicine</strong><small>Doctor of Veterinary Medicine</small>', '<strong>Medicina Veterinaria</strong><small>Licenciatura</small>'),
+ ('<span class="play">Vídeo</span>', '<span class="play">Video</span>', '<span class="play">Video</span>'),
  # escrita
  ('<span class="label">Na prática</span>', '<span class="label">In practice</span>', '<span class="label">En la práctica</span>'),
  ('<h2>Mais escrita</h2>', '<h2>More writing <small class="lang-note">(in Portuguese)</small></h2>', '<h2>Más escritura <small class="lang-note">(en portugués)</small></h2>'),
@@ -93,23 +115,12 @@ T = [
  ('<small>Educação</small>', '<small>Education</small>', '<small>Educación</small>'),
  ('<small>Golfleet · Material rico</small>', '<small>Golfleet · eBook</small>', '<small>Golfleet · Material rico</small>'),
  # sobre
- ('<span class="label">Bastidores</span>', '<span class="label">Behind the scenes</span>', '<span class="label">Detrás de escena</span>'),
- ('<h2>Sobre mim</h2>', '<h2>About me</h2>', '<h2>Sobre mí</h2>'),
  ('<p>Sou do Rio Grande do Sul e escrevo profissionalmente desde 2021. Comecei na <strong>Medicina Veterinária</strong>, migrei pro <strong>Marketing</strong> e me especializei em <strong>Neurociência do Consumidor</strong>.</p>',
   '<p>I\'m from Rio Grande do Sul, in southern Brazil, and I\'ve been writing professionally since 2021. I started out in <strong>Veterinary Medicine</strong>, moved into <strong>Marketing</strong> and specialized in <strong>Consumer Neuroscience</strong>.</p>',
   '<p>Soy de Rio Grande do Sul, en el sur de Brasil, y escribo profesionalmente desde 2021. Empecé en la <strong>Medicina Veterinaria</strong>, pasé al <strong>Marketing</strong> y me especialicé en <strong>Neurociencia del Consumidor</strong>.</p>'),
  ('<p>Acredito na comunicação que abre espaço para conversas relevantes e ajuda boas ideias a chegarem aonde precisam. Sou curiosa, atenta e organizada, e hoje procuro projetos onde possa unir tudo isso aos meus conhecimentos em <strong>tecnologia, IA, branding e performance</strong>.</p>',
   '<p>I believe in communication that opens room for meaningful conversations and helps good ideas get where they need to go. I\'m curious, detail-oriented and organized, and I\'m looking for projects where I can bring all of that together with what I know about <strong>technology, AI, branding and performance</strong>.</p>',
   '<p>Creo en la comunicación que abre espacio para conversaciones relevantes y ayuda a que las buenas ideas lleguen a donde tienen que llegar. Soy curiosa, atenta y organizada, y hoy busco proyectos donde pueda unir todo eso a mis conocimientos en <strong>tecnología, IA, branding y performance</strong>.</p>'),
- ('🐶 Mãe do Mike', '🐶 Mike\'s mom', '🐶 Mamá de Mike'),
- ('🐱 Mãe da Jinx, do Will e do Boris', '🐱 Mom to Jinx, Will and Boris', '🐱 Mamá de Jinx, Will y Boris'),
- ('🏃‍♀️ Corredora de provas de rua', '🏃‍♀️ Road race runner', '🏃‍♀️ Corredora de carreras de calle'),
- ('🥾 Trilheira nas horas vagas', '🥾 Weekend hiker', '🥾 Senderista en mis ratos libres'),
- ('📚 Sempre com um livro (ou o Kindle) por perto', '📚 Always with a book (or my Kindle) nearby', '📚 Siempre con un libro (o el Kindle) cerca'),
- ('✈️ Viajante em construção', '✈️ Traveler in the making', '✈️ Viajera en construcción'),
- ('<strong>Bacharelado em Marketing</strong>', '<strong>Bachelor\'s in Marketing</strong>', '<strong>Licenciatura en Marketing</strong>'),
- ('<strong>Neurociência do Consumidor</strong><small>Unyleya · Especialização</small>', '<strong>Consumer Neuroscience</strong><small>Unyleya · Graduate specialization</small>', '<strong>Neurociencia del Consumidor</strong><small>Unyleya · Especialización</small>'),
- ('<strong>Bacharelado em Medicina Veterinária</strong>', '<strong>Doctor of Veterinary Medicine</strong>', '<strong>Medicina Veterinaria</strong>'),
  ('<h3 class="bio-h">Certificações</h3>', '<h3 class="bio-h">Certifications</h3>', '<h3 class="bio-h">Certificaciones</h3>'),
  ('>Governança de Inteligência Artificial ↗</a>', '>AI Governance ↗</a>', '>Gobernanza de Inteligencia Artificial ↗</a>'),
  ('>SEO e Marketing de Conteúdo ↗</a>', '>SEO and Content Marketing ↗</a>', '>SEO y Marketing de Contenidos ↗</a>'),
@@ -238,15 +249,14 @@ def attr(v):
     return html.escape(v, quote=True)
 
 def build(lang, idx):
-    s = SRC
-    missing = []
+    pages = dict(PAGES)
+    used = set()
     for row in sorted(T, key=lambda r: -len(r[0])):
-        pt, tr = row[0], row[idx]
-        if pt not in s:
-            missing.append(pt[:70])
-            continue
-        s = s.replace(pt, tr)
-    # galerias
+        for k in pages:
+            if row[0] in pages[k]:
+                pages[k] = pages[k].replace(row[0], row[idx]); used.add(row[0])
+    missing = [r[0][:70] for r in T if r[0] not in used]
+    s = pages['index']
     out, last = [], 0
     found = set()
     for m in COVER_RE.finditer(s):
@@ -263,15 +273,19 @@ def build(lang, idx):
                         tag = re.sub(r' ' + name + r'="[^"]*"', lambda _: f' {name}="{attr(d[a])}"', tag)
         out.append(s[last:m.start()]); out.append(tag); last = m.end()
     out.append(s[last:])
-    s = ''.join(out)
+    pages['index'] = ''.join(out)
     missing += [f'galeria sem tradução: {k}' for k in P if k not in found]
-    # seletor de idioma
-    s = s.replace('<a href="index.html" class="on" hreflang="pt-BR">PT</a>', '<a href="index.html" hreflang="pt-BR">PT</a>')
-    s = s.replace(f'<a href="{lang}.html" hreflang="{lang}">', f'<a href="{lang}.html" class="on" hreflang="{lang}">')
     if missing:
-        sys.exit(f'[{lang}] textos não encontrados no index.html:\n  ' + '\n  '.join(missing))
-    (ROOT / f'{lang}.html').write_text(s, encoding='utf-8')
-    print(f'{lang}.html gerado')
+        sys.exit(f'[{lang}] textos não encontrados:\n  ' + '\n  '.join(missing))
+    for k, s in pages.items():
+        s = s.replace('class="on" hreflang="pt-BR"', 'hreflang="pt-BR"')
+        s = s.replace(f'.html" hreflang="{lang}">', f'.html" class="on" hreflang="{lang}">')
+        s = s.replace('href="sobre.html"', f'href="sobre-{lang}.html"').replace('href="index.html#', f'href="{lang}.html#').replace('<a class="logo" href="index.html"', f'<a class="logo" href="{lang}.html"')
+        # o seletor de idioma volta a apontar pras versões certas
+        s = s.replace(f'<a href="sobre-{lang}.html" hreflang="pt-BR">', '<a href="sobre.html" hreflang="pt-BR">')
+        name = f'{lang}.html' if k == 'index' else f'sobre-{lang}.html'
+        (ROOT / name).write_text(s, encoding='utf-8')
+        print(name, 'gerado')
 
 build('en', 1)
 build('es', 2)

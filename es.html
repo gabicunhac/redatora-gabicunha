@@ -162,6 +162,8 @@
   /* ---------- projetos ---------- */
   #projetos{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  #projetos .wrap{max-width:1440px}
+  .cases{gap:20px}
   .case{
     background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;display:flex;flex-direction:column;
@@ -169,7 +171,7 @@
   }
   .case:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(33,23,18,.12)}
   .cover{
-    height:160px;position:relative;overflow:hidden;
+    height:auto;aspect-ratio:4/3;position:relative;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
   }
   .cover[data-gallery]{cursor:pointer}
@@ -188,9 +190,11 @@
     opacity:0;transition:opacity .25s;pointer-events:none;
   }
   .case:hover .cover .hint{opacity:1}
-  .case-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .case-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .case{cursor:pointer}
+  .case .tags{padding-top:4px}
   .case-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .case h3{font-family:'Fraunces',serif;font-size:1.04rem;font-weight:600;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .case h3{font-family:'Fraunces',serif;font-size:1.04rem;font-weight:600;line-height:1.25;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .agency{
     font-size:.72rem;font-weight:700;letter-spacing:.07em;
     text-transform:uppercase;color:var(--green);
@@ -398,6 +402,34 @@
     #contato{margin:0 12px 56px}
     .hero-photo .badge{left:0}
   }
+
+  /* ---- v2: experiência em lista limpa ---- */
+  .edu-compact{background:none;border:0;padding:0}
+  .edu-compact h3{font-size:1.15rem;margin-bottom:10px}
+  .edu-compact h3.xp-h{margin-top:34px}
+  .xp{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:11px 0}
+  .xp-y{font-size:.78rem;font-weight:600;color:var(--gray);padding-top:3px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .xp strong{display:block;font-size:.95rem;font-weight:700}
+  .xp small{display:block;font-size:.84rem;color:var(--ink)}
+  .xp em{display:block;font-style:normal;font-size:.8rem;color:var(--gray)}
+  /* ---- v2: projetos mais visuais ---- */
+  #projetos .case{background:none;border:0;border-radius:0;backdrop-filter:none;overflow:visible;box-shadow:none!important;transform:none!important}
+  #projetos .cover{border-radius:14px}
+  #projetos .cover video.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;pointer-events:none}
+  #projetos .case.playing .cover video.pv{opacity:1}
+  #projetos .cover .play{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;pointer-events:none}
+  #projetos .case-body{padding:12px 2px 0;gap:3px}
+  #projetos .case h3{font-size:1rem}
+  #projetos .agency{font-size:.68rem}
+  #projetos .tags{gap:0!important;padding-top:2px}
+  #projetos .tag{border:0;padding:0;color:var(--gray);font-weight:500;font-size:.78rem;border-radius:0}
+  #projetos .tag+.tag::before{content:" · ";white-space:pre}
+
+  /* ---- v3: hero mais limpo ---- */
+  .ola{font-family:inherit;font-style:normal;font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--green);line-height:1}
+  .hero h1{font-size:clamp(3rem,7.4vw,5.8rem);line-height:1;letter-spacing:-.025em;margin-top:18px}
+  .hero p{font-size:1.1rem;max-width:46ch}
+  .hero-photo img{width:min(380px,80vw);aspect-ratio:4/5;border-radius:18px;border:0;box-shadow:none}
 </style>
 </head>
 <body>
@@ -409,7 +441,7 @@
     <ul id="menu">
       <li><a class="link" href="#projetos">Proyectos</a></li>
       <li><a class="link" href="#escrita">Escritura</a></li>
-      <li><a class="link" href="#sobre">Sobre mí</a></li>
+      <li><a class="link" href="sobre-es.html">Sobre mí</a></li>
       <li><a class="link" href="#contato">Contacto</a></li>
     </ul>
     <div class="langs"><a href="index.html" hreflang="pt-BR">PT</a><a href="en.html" hreflang="en">EN</a><a href="es.html" class="on" hreflang="es">ES</a></div>
@@ -423,12 +455,12 @@
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="ola">¡Hola!</div>
-        <h1>Me llamo <span class="hl">Gabriela Cunha</span>.</h1>
-        <p>Redactora desde 2021, graduada en <strong>Marketing</strong>, especialista en <strong>Neurociencia del Consumidor</strong> y <strong>Médica Veterinaria</strong>.</p>
+        <div class="ola">Redactora Senior</div>
+        <h1>Gabriela Cunha</h1>
+        <p>Desde 2021 escribo campañas, CRM, branding y contenido para grandes marcas. Soy graduada en Marketing, especialista en Neurociencia del Consumidor y médica veterinaria.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#projetos">Ver proyectos</a>
-          <a class="btn btn-ghost" href="#contato">Contactarme</a>
+          <a class="btn btn-ghost" href="sobre-es.html">Más sobre mí</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -506,6 +538,8 @@
 
         <div class="case reveal">
           <div class="cover" data-video="video/tag-viva-entre-livros.mp4" data-poster="img/tag-video-poster.jpg" data-gallery="tag-idv-02.jpg,tag-z6-identidade.jpg,tag-idv-03.jpg,tag-clubes.jpg,tag-tramas.jpg,tag-entrelinhas.jpg,tag-idv-04.jpg,tag-idv-05.jpg,tag-z7-viva-entre-livros.jpg" data-title="TAG · Viva entre livros" data-period="2026 · Sweety &amp; Co." data-desc="Después de 12 años llevando libros a la casa de sus suscriptores, TAG quería una marca que mostrara todo lo que sucede alrededor de ellos. En el rebranding hecho por Sweety &amp; Co., participé del &lt;strong&gt;naming de los clubes&lt;/strong&gt;, que antes se llamaban Inéditos y Curadoria y hoy son &lt;strong&gt;Tag Tramas&lt;/strong&gt; y &lt;strong&gt;Tag Entrelinhas&lt;/strong&gt;. El desafío era dejar claro el &lt;strong&gt;modo de leer de cada uno&lt;/strong&gt;, sin poner un club por encima del otro. También escribí los textos de la &lt;strong&gt;presentación de identidad visual&lt;/strong&gt;, construida a partir del concepto &lt;strong&gt;Viva entre livros&lt;/strong&gt; (vive entre libros)." data-credits="Cliente: TAG Livros|Estudio: Sweety &amp; Co.|Proyecto: Rebranding|Mi participación: Naming de los clubes y redacción|Año: 2026|Lanzamiento: Noviembre de 2026">
+            <video class="pv" src="video/tag-viva-entre-livros.mp4" muted loop playsinline preload="none"></video>
+            <span class="play">Video</span>
             <img class="inst" src="img/tag-idv-02.jpg" alt="Aplicaciones de la nueva identidad visual de TAG" loading="lazy">
             <span class="hint">Ver proyecto ↗</span>
           </div>
@@ -515,7 +549,6 @@
             </div>
             <span class="agency">Sweety &amp; Co.</span>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Branding</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -530,7 +563,6 @@
             </div>
             <span class="agency">OLIVER Latin America</span>
             <div class="tags"><span class="tag">Branding</span><span class="tag">CRM</span><span class="tag">Performance</span><span class="tag">B2B</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -545,7 +577,6 @@
             </div>
             <span class="agency">Sweety &amp; Co.</span>
             <div class="tags"><span class="tag">Branding</span><span class="tag">PT / EN</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -560,12 +591,13 @@
             </div>
             <span class="agency">Sweety &amp; Co.</span>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Difusión</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-video="video/salted.mp4" data-poster="img/salted-video-poster.jpg" data-vertical="1" data-gallery="https://swt.co/media/salted/salted-01-2000.webp,https://swt.co/media/salted/salted-02-1200.webp,https://swt.co/media/salted/salted-09-1200.webp,https://swt.co/media/salted/salted-03-2000.webp" data-title="Salted" data-period="2026 · Sweety &amp; Co." data-desc="Salted es una marca alemana de skincare con fórmulas de origen marino. Con la línea creciendo, los empaques necesitaban más claridad y coherencia, y Sweety reorganizó el sistema a partir del océano, con una jerarquía de información más clara y una paleta inspirada en los arrecifes de coral. Participé de los &lt;strong&gt;ajustes de identidad verbal&lt;/strong&gt; y escribí los &lt;strong&gt;textos de difusión&lt;/strong&gt; del proyecto." data-credits="Cliente: Salted (Alemania)|Estudio: Sweety &amp; Co.|Proyecto: Branding, identidad visual y empaque|Mi participación: Textos de difusión y ajustes de identidad verbal|Reconocimiento: LAD Awards 2026 (bronce en empaque)">
+            <video class="pv" src="video/salted.mp4" muted loop playsinline preload="none"></video>
+            <span class="play">Video</span>
             <img src="https://swt.co/media/salted/salted-01-800.webp" alt="Empaques de Salted" loading="lazy">
             <span class="hint">Ver proyecto ↗</span>
           </div>
@@ -575,7 +607,6 @@
             </div>
             <span class="agency">Sweety &amp; Co.</span>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Identidad verbal</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -590,7 +621,6 @@
             </div>
             <span class="agency">Cadastra</span>
             <div class="tags"><span class="tag">Concepto</span><span class="tag">KV</span><span class="tag">Institucional</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -605,7 +635,6 @@
             </div>
             <span class="agency">Cadastra</span>
             <div class="tags"><span class="tag">Performance</span><span class="tag">Educación</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -620,13 +649,12 @@
             </div>
             <span class="agency">WPP Production</span>
             <div class="tags"><span class="tag">Social</span><span class="tag">PT / ES</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="zurich-1.jpg,zurich-2.jpg" data-title="Zurich Seguros" data-period="2025 a 2026 · WPP Production" data-desc="Creación y revisión de piezas para las redes sociales de Zurich, con posts, stories, carruseles y guiones de video, como la campaña del Mes del Consumidor del seguro Zurich Celular. También apoyé el desarrollo del calendario editorial de la marca." data-credits="Cliente: Zurich Seguros|Agencia: WPP Production|Entregas: Posts, stories, carruseles, guiones de video y calendario editorial|Mi participación: Creación y revisión|Período: 2025 a 2026">
-            <img class="inst" src="img/logo-zurich.jpg" alt="Zurich Seguros" loading="lazy">
+            <img class="logo" src="img/logo-zurich.jpg" alt="Zurich Seguros" loading="lazy">
             <span class="hint">Ver proyecto ↗</span>
           </div>
           <div class="case-body">
@@ -635,7 +663,6 @@
             </div>
             <span class="agency">WPP Production</span>
             <div class="tags"><span class="tag">Social</span><span class="tag">Campañas</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -650,12 +677,13 @@
             </div>
             <span class="agency">WPP Production</span>
             <div class="tags"><span class="tag">Revisión</span><span class="tag">Institucional</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-video="video/voo-das-andorinhas.mp4" data-poster="img/expo-video-poster.jpg" data-vertical="1" data-gallery="expo-3.jpg,expo-1.jpg,expo-2.jpg,expo-4.jpg" data-title="O Voo das Andorinhas" data-period="Agosto de 2024 · OLIVER Latin America" data-desc="La exposición O Voo das Andorinhas (El vuelo de las golondrinas) se creó para celebrar los 250 años de Campinas en el Investment Center Campinas, en una acción exclusiva para clientes de Itaú Personnalité. Me encargué del nombre y de escribir las invitaciones, los e-mails y los textos que acompañaron las obras del artista Lucas Paulucci, para que la experiencia fuera coherente de principio a fin." data-credits="Cliente: Itaú Personnalité|Agencia: OLIVER Latin America|Artista: Lucas Paulucci|Lugar: Investment Center Campinas|Mi participación: Naming, invitaciones, e-mails y textos de las obras|Fecha: Agosto de 2024">
+            <video class="pv" src="video/voo-das-andorinhas.mp4" muted loop playsinline preload="none"></video>
+            <span class="play">Video</span>
             <img src="img/cover-expo.jpg" alt="Obra de la exposición O Voo das Andorinhas" loading="lazy">
             <span class="hint">Ver proyecto ↗</span>
           </div>
@@ -665,7 +693,6 @@
             </div>
             <span class="agency">OLIVER Latin America</span>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Experiencia</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -680,7 +707,6 @@
             </div>
             <span class="agency">L'Occitane au Brésil</span>
             <div class="tags"><span class="tag">Identidad verbal</span><span class="tag">Landing page</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -695,7 +721,6 @@
             </div>
             <span class="agency">Outpromo</span>
             <div class="tags"><span class="tag">E-commerce</span><span class="tag">Claims</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -710,7 +735,6 @@
             </div>
             <span class="agency">Student Travel Bureau</span>
             <div class="tags"><span class="tag">Contenido</span><span class="tag">SEO</span><span class="tag">PT / EN / ES</span></div>
-            <button type="button" class="more open-case">Ver proyecto →</button>
           </div>
         </div>
 
@@ -761,82 +785,6 @@
   </section>
 
   <!-- SOBRE -->
-  <section id="sobre">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="label">Detrás de escena</span>
-        <h2>Sobre mí</h2>
-      </div>
-      <div class="about-grid">
-        <div class="bio reveal">
-          <p>Soy de Rio Grande do Sul, en el sur de Brasil, y escribo profesionalmente desde 2021. Empecé en la <strong>Medicina Veterinaria</strong>, pasé al <strong>Marketing</strong> y me especialicé en <strong>Neurociencia del Consumidor</strong>.</p>
-          <p>Creo en la comunicación que abre espacio para conversaciones relevantes y ayuda a que las buenas ideas lleguen a donde tienen que llegar. Soy curiosa, atenta y organizada, y hoy busco proyectos donde pueda unir todo eso a mis conocimientos en <strong>tecnología, IA, branding y performance</strong>.</p>
-          <div class="facts">
-            <span class="fact">🐶 Mamá de Mike</span>
-            <span class="fact">🐱 Mamá de Jinx, Will y Boris</span>
-            <span class="fact">🏃‍♀️ Corredora de carreras de calle</span>
-            <span class="fact">🥾 Senderista en mis ratos libres</span>
-            <span class="fact">📚 Siempre con un libro (o el Kindle) cerca</span>
-            <span class="fact">✈️ Viajera en construcción</span>
-          </div>
-          <h3 class="bio-h">Certificaciones</h3>
-          <div class="certs">
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Branding ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Gobernanza de Inteligencia Artificial ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Technical Writing ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Copywriting ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">SEO y Marketing de Contenidos ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Emprendimiento en Pequeñas Empresas ↗</a>
-          </div>
-        </div>
-        <div class="edu-compact reveal">
-          <h3>Experiencia</h3>
-          <div class="edu-line">
-            <div><strong>WriteChoice</strong><small>Technical Writer</small></div>
-            <span class="year">actual</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>OLIVER Latin America</strong><small>Redactora semisenior · Itaú</small></div>
-            <span class="year">actual</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>PAIM United Creators</strong><small>Redactora freelance</small></div>
-            <span class="year">3 meses</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>Sweety &amp; Co.</strong><small>Redactora y Brand Strategist</small></div>
-            <span class="year">6 meses</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>Cadastra</strong><small>Redactora freelance</small></div>
-            <span class="year">3 meses</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>WPP Production · Hogarth</strong><small>Redactora semisenior freelance</small></div>
-            <span class="year">1 año y 3 meses</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>Aconcaia</strong><small>Redactora junior</small></div>
-            <span class="year">6 meses</span>
-          </div>
-          <h3 style="margin-top:26px">Formación</h3>
-          <div class="edu-line">
-            <div><strong>Licenciatura en Marketing</strong><small>Senac RS</small></div>
-            <span class="year">2025</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>Neurociencia del Consumidor</strong><small>Unyleya · Especialización</small></div>
-            <span class="year">2023</span>
-          </div>
-          <div class="edu-line">
-            <div><strong>Medicina Veterinaria</strong><small>UniRitter</small></div>
-            <span class="year">2020</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CONTATO -->
   <section id="contato">
     <div class="wrap reveal">
@@ -950,8 +898,9 @@
   let tx=null;
   zoom.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
   zoom.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)moveZoom(dx<0?1:-1);tx=null;});
-  document.querySelectorAll('.open-case').forEach(b=>b.addEventListener('click',()=>{
-    const cv=b.closest('.case').querySelector('.cover[data-gallery]'); if(cv)cv.click();
+  document.querySelectorAll('.case').forEach(cs=>cs.addEventListener('click',e=>{
+    if(e.target.closest('.cover'))return;
+    const cv=cs.querySelector('.cover[data-gallery]'); if(cv)cv.click();
   }));
   function closeLb(){lbVideos.querySelectorAll('video').forEach(v=>v.pause());lb.classList.remove('open');document.body.style.overflow='';}
   document.getElementById('lbClose').addEventListener('click',closeLb);
@@ -967,5 +916,13 @@
   });
 </script>
 
+
+<script>
+document.querySelectorAll('#projetos .case').forEach(c=>{
+  const v=c.querySelector('video.pv'); if(!v) return;
+  c.addEventListener('mouseenter',()=>{v.play().then(()=>c.classList.add('playing')).catch(()=>{})});
+  c.addEventListener('mouseleave',()=>{c.classList.remove('playing');v.pause()});
+});
+</script>
 </body>
 </html>
