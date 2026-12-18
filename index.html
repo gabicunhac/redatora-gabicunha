@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gabriela Cunha | Redatora e Brand Strategist</title>
+<link rel="alternate" hreflang="pt-BR" href="https://portfolio-gabicunha.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://portfolio-gabicunha.netlify.app/en.html">
+<link rel="alternate" hreflang="es" href="https://portfolio-gabicunha.netlify.app/es.html">
 <meta name="description" content="Gabriela Cunha, redatora e brand strategist desde 2021. Branding, performance e conteúdo pra marcas como Itaú, Heinz, Zurich, Oracle e L'Occitane.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,6 +60,13 @@
     transition:background .2s;
   }
   .nav .cta:hover{background:var(--green)}
+  .langs{display:flex;gap:2px;margin-right:14px;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+  #menu{margin:0 auto}
+  .langs a{padding:5px 8px;border-radius:999px;text-decoration:none;color:var(--gray)}
+  .langs a:hover{color:var(--green)}
+  .langs a.on{background:var(--ink);color:var(--paper)}
+  .lang-note{font-family:inherit;font-size:.4em;font-weight:500;color:var(--gray);letter-spacing:0;white-space:nowrap}
+  @media(max-width:760px){.langs{margin-left:auto;margin-right:6px;order:2}.menu-btn{order:3}}
   .menu-btn{display:none;background:none;border:none;font-size:1.5rem;cursor:pointer;color:var(--ink)}
 
   /* ---------- hero ---------- */
@@ -192,6 +202,15 @@
   .case a.more:hover{text-decoration:underline}
   .case button.more{background:none;border:0;padding:0;font-family:inherit;color:var(--green);font-weight:700;font-size:.86rem;cursor:pointer;text-align:left}
   .case button.more:hover{text-decoration:underline}
+
+  /* ---------- experiência ---------- */
+  .jobs{border-top:1px solid var(--line)}
+  .job{display:grid;grid-template-columns:190px 1fr 1.4fr;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+  .job-when{font-size:.74rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gray)}
+  .job h3{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;line-height:1.25}
+  .job-role{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-top:4px}
+  .job p{font-size:.92rem;color:var(--gray)}
+  @media(max-width:760px){.job{grid-template-columns:1fr;gap:6px}}
 
   /* ---------- lightbox ---------- */
   .lb{
@@ -384,10 +403,12 @@
     <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <ul id="menu">
       <li><a class="link" href="#projetos">Projetos</a></li>
+      <li><a class="link" href="#experiencia">Experiência</a></li>
       <li><a class="link" href="#escrita">Escrita</a></li>
       <li><a class="link" href="#sobre">Sobre</a></li>
       <li><a class="link" href="#contato">Contato</a></li>
     </ul>
+    <div class="langs"><a href="index.html" class="on" hreflang="pt-BR">PT</a><a href="en.html" hreflang="en">EN</a><a href="es.html" hreflang="es">ES</a></div>
     <a class="cta" href="https://wa.me/5551996263521?text=Ol%C3%A1%21+Encontrei+seu+portf%C3%B3lio+e+gostaria+de+conversar." target="_blank" rel="noopener">Vamos conversar</a>
   </div>
 </header>
@@ -475,7 +496,7 @@
       <div class="sec-head reveal">
         <span class="label">Portfólio</span>
         <h2>Projetos em destaque</h2>
-        <p>Clique nos cards para ver as peças em tela cheia.</p>
+        <p>Clique em um projeto pra ver as peças, o contexto e a ficha técnica.</p>
       </div>
       <div class="cases">
 
@@ -489,7 +510,6 @@
               <h3>TAG · Tramas e Entrelinhas</h3>
             </div>
             <span class="agency">Sweety &amp; Co.</span>
-            <p>Rebranding do clube de assinatura de livros da TAG. Participei do naming dos clubes, que hoje se chamam Tag Tramas e Tag Entrelinhas, e escrevi os textos da apresentação de identidade visual.</p>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Branding</span></div>
             <button type="button" class="more open-case">Ver projeto →</button>
           </div>
@@ -498,29 +518,28 @@
         <div class="case reveal">
           <div class="cover" data-gallery="itau-1.jpg,itau-2.jpg,itau-3.jpg" data-title="Ecossistema Itaú" data-period="Setembro de 2022 a janeiro de 2026 · OLIVER Latin America" data-desc="Criação de conteúdo para o rebranding do Itaú Personnalité, segmento de alta renda do Itaú Unibanco, que passou por transformações significativas, com novas ofertas, tom de voz e identidade visual. Foram desenvolvidas novas páginas para o site, mensagens de aviso, e-mails, campanhas e outras comunicações on e off. Também criei peças para outros segmentos do Itaú: Itaú Shop, Varejo, Seguros, Câmbio e Investimentos." data-credits="Cliente: Itaú Unibanco|Agência: OLIVER Latin America|Segmentos: Personnalité, Itaú Shop, Varejo, Seguros, Câmbio e Investimentos|Minha participação: Redação do rebranding do Personnalité, site, avisos, e-mails e campanhas|Período: Setembro de 2022 a janeiro de 2026">
             <img class="inst" src="img/logo-itau.jpg" alt="Itaú Personnalité" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Itaú e Rebranding do Itaú Personnalité</h3>
             </div>
             <span class="agency">OLIVER Latin America</span>
-            <p>Participação no rebranding do Itaú Personnalité, segmento de alta renda do Itaú Unibanco, e criação de peças para Itaú, Uniclass, Seguros, Câmbio e Investimentos.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">CRM</span><span class="tag">Campanhas</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="https://swt.co/media/teddy-glow/teddy-glow-20b96537-2000.webp,https://swt.co/media/teddy-glow/teddy-glow-02-1200.webp,https://swt.co/media/teddy-glow/teddy-glow-09-1200.webp,https://swt.co/media/teddy-glow/teddy-glow-06-2000.webp" data-title="Teddy Glow" data-period="2026 · Sweety &amp; Co." data-desc="A Teddy Fresh é uma marca de streetwear conhecida pelo jeito divertido e expressivo, e a Teddy Glow é a sua linha de cosméticos. O desafio era levar essa personalidade pra um mercado em que textura, toque e acabamento importam tanto quanto atitude. A Sweety criou uma identidade com cores vibrantes, formas geométricas e embalagens que viram objeto de coleção, com tampas esculturais e pingentes de ursinho. Entrei no projeto escrevendo os &lt;strong&gt;textos de divulgação em inglês e português&lt;/strong&gt; e participando dos &lt;strong&gt;ajustes de identidade verbal&lt;/strong&gt; da marca." data-credits="Cliente: Teddy Fresh (Estados Unidos)|Estúdio: Sweety &amp; Co.|Projeto: Branding, identidade visual e embalagem|Minha participação: Textos de divulgação em PT e EN e ajustes de identidade verbal|Reconhecimento: LAD Awards 2026 (bronze em embalagem) e The Dieline Awards 2026">
             <img src="https://swt.co/media/teddy-glow/teddy-glow-20b96537-800.webp" alt="Embalagens da linha Teddy Glow" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Teddy Glow</h3>
             </div>
             <span class="agency">Sweety &amp; Co.</span>
-            <p>Linha de cosméticos da Teddy Fresh que leva a energia do streetwear pra beleza. Atuei nos textos de divulgação em inglês e português e em ajustes de identidade verbal.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">PT / EN</span></div>
             <button type="button" class="more open-case">Ver projeto →</button>
           </div>
@@ -529,14 +548,13 @@
         <div class="case reveal">
           <div class="cover" data-gallery="https://swt.co/media/zoza/zoza-01-2000.webp,https://swt.co/media/zoza/zoza-02-1200.webp,https://swt.co/media/zoza/zoza-04-1200.webp,https://swt.co/media/zoza/zoza-05-2000.webp" data-title="Zoza" data-period="2026 · Sweety &amp; Co." data-desc="A Zoza é um refrigerante de fruta feito com ingredientes naturais e sem adição de açúcar, pensado pra quem gosta de refrigerante e quer uma opção mais leve no dia a dia. O nome vem de &lt;strong&gt;&quot;gasosa&quot;&lt;/strong&gt;, um jeito antigo e carinhoso de chamar refrigerante no Brasil, e junta a nostalgia das marcas tradicionais com um som leve e atual. Participei dos &lt;strong&gt;ajustes de branding&lt;/strong&gt; e escrevi os &lt;strong&gt;textos de divulgação&lt;/strong&gt; do projeto." data-credits="Cliente: Zoza (Brasil)|Estúdio: Sweety &amp; Co.|Projeto: Naming, branding, identidade visual e embalagem|Minha participação: Textos de divulgação e ajustes de branding|Reconhecimento: BDA 2026 (bronze em naming) e LAD Awards 2026 (bronze em embalagem)">
             <img src="https://swt.co/media/zoza/zoza-01-800.webp" alt="Identidade visual da Zoza" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Zoza</h3>
             </div>
             <span class="agency">Sweety &amp; Co.</span>
-            <p>Refrigerante de fruta com ingredientes naturais e um naming que nasce do apelido "gasosa". Escrevi textos de divulgação e participei de ajustes de branding do projeto.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Divulgação</span></div>
             <button type="button" class="more open-case">Ver projeto →</button>
           </div>
@@ -545,90 +563,90 @@
         <div class="case reveal">
           <div class="cover" data-gallery="https://swt.co/media/salted/salted-01-2000.webp,https://swt.co/media/salted/salted-02-1200.webp,https://swt.co/media/salted/salted-09-1200.webp,https://swt.co/media/salted/salted-03-2000.webp" data-title="Salted" data-period="2026 · Sweety &amp; Co." data-desc="A Salted é uma marca alemã de skincare com fórmulas de origem marinha. Com a linha crescendo, as embalagens precisavam de mais clareza e consistência, e a Sweety reorganizou o sistema a partir do oceano, com uma hierarquia de informação mais clara e uma paleta inspirada nos recifes de coral. Participei dos &lt;strong&gt;ajustes de identidade verbal&lt;/strong&gt; e escrevi os &lt;strong&gt;textos de divulgação&lt;/strong&gt; do projeto." data-credits="Cliente: Salted (Alemanha)|Estúdio: Sweety &amp; Co.|Projeto: Branding, identidade visual e embalagem|Minha participação: Textos de divulgação e ajustes de identidade verbal|Reconhecimento: LAD Awards 2026 (bronze em embalagem)">
             <img src="https://swt.co/media/salted/salted-01-800.webp" alt="Embalagens da Salted" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Salted</h3>
             </div>
             <span class="agency">Sweety &amp; Co.</span>
-            <p>Skincare alemão de origem marinha, com um sistema visual que traduz o equilíbrio do oceano. Atuei nos textos de divulgação e em ajustes de identidade verbal.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Identidade verbal</span></div>
             <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
-          <div class="cover">
+          <div class="cover" data-gallery="" data-title="Campanhas institucionais e KVs" data-period="Janeiro a março de 2026 · Cadastra" data-desc="Criação de conceitos para KVs e campanhas institucionais da própria Cadastra. O projeto está em fase de lançamento, e as peças entram aqui assim que forem ao ar." data-credits="Cliente: Cadastra|Entregas: Conceitos para KVs e campanhas institucionais|Minha participação: Conceito e redação|Período: Janeiro a março de 2026|Status: Em fase de lançamento">
             <img class="inst" src="img/logo-cadastra.jpg" alt="Cadastra" loading="lazy">
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Campanhas institucionais e KVs</h3>
             </div>
             <span class="agency">Cadastra</span>
-            <p>Criação de conceitos para KVs e campanhas institucionais da marca. O projeto está em fase de lançamento e as peças entram aqui assim que forem ao ar.</p>
             <div class="tags"><span class="tag">Conceito</span><span class="tag">KV</span><span class="tag">Institucional</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="wyden-1.jpg,wyden-2.jpg,wyden-3.jpg" data-title="Wyden e Estácio" data-period="Janeiro a março de 2026 · Cadastra" data-desc="Redação para mídias digitais de grandes marcas do setor educacional, como Estácio e Wyden, com banners de performance para graduação, pós-graduação EAD e programas internacionais, além de peças para ativações no BBB 2026." data-credits="Clientes: Wyden e Estácio|Agência: Cadastra|Entregas: Banners de performance e peças para ativações no BBB 2026|Minha participação: Redação|Período: Janeiro a março de 2026">
             <img class="inst" src="img/logo-wyden.jpg" alt="Wyden" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Wyden e Estácio</h3>
             </div>
             <span class="agency">Cadastra</span>
-            <p>Redação para mídias digitais de grandes marcas do setor educacional, com banners de performance para graduação, pós-graduação EAD e programas internacionais.</p>
             <div class="tags"><span class="tag">Performance</span><span class="tag">Educação</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="oracle-1.jpg,oracle-2.jpg" data-title="Oracle Red Bull Racing" data-period="2025 a 2026 · WPP Production" data-desc="Criação e revisão de conteúdo para redes sociais no apoio à extensão da parceria entre Oracle e Red Bull Racing, com posts em português e espanhol e adaptação cultural entre os dois idiomas." data-credits="Cliente: Oracle|Agência: WPP Production|Entregas: Posts para redes sociais em português e espanhol|Minha participação: Criação, revisão e adaptação entre idiomas|Período: 2025 a 2026">
             <img class="inst" src="img/logo-orbr.jpg" alt="Oracle Red Bull Racing" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Oracle Red Bull Racing</h3>
             </div>
             <span class="agency">WPP Production</span>
-            <p>Conteúdo para redes sociais na extensão da parceria entre Oracle e Red Bull Racing, com versões em português e espanhol.</p>
             <div class="tags"><span class="tag">Social</span><span class="tag">PT / ES</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="zurich-1.jpg,zurich-2.jpg" data-title="Zurich Seguros" data-period="2025 a 2026 · WPP Production" data-desc="Criação e revisão de peças para redes sociais da Zurich, contemplando posts, stories, carrosséis e roteiros de vídeo, como a campanha do Mês do Consumidor do seguro Zurich Celular. Também apoiei o desenvolvimento do calendário editorial da marca." data-credits="Cliente: Zurich Seguros|Agência: WPP Production|Entregas: Posts, stories, carrosséis, roteiros de vídeo e calendário editorial|Minha participação: Criação e revisão|Período: 2025 a 2026">
             <img class="inst" src="img/logo-zurich.jpg" alt="Zurich Seguros" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Zurich Seguros</h3>
             </div>
             <span class="agency">WPP Production</span>
-            <p>Criação e revisão de peças para redes sociais, como a campanha do Mês do Consumidor do seguro Zurich Celular, além de calendário editorial da marca.</p>
             <div class="tags"><span class="tag">Social</span><span class="tag">Campanhas</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="secom-1.jpg,secom-2.jpg,secom-3.jpg" data-title="SECOM SP · São Paulo Pra Toda Obra" data-period="Julho de 2025 · WPP Production" data-desc="Revisão e padronização de textos para o projeto São Paulo Pra Toda Obra, com peças entregues pela Hogarth. Ajustes e alinhamento de texto em diferentes formatos, com mudanças em tempo real e alto volume de entregas." data-credits="Cliente: SECOM SP|Agência: WPP Production, com a Hogarth|Projeto: São Paulo Pra Toda Obra|Minha participação: Revisão e padronização de textos|Período: Julho de 2025">
             <img class="inst" src="img/logo-secom.jpg" alt="Governo do Estado de São Paulo" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>SECOM SP · São Paulo Pra Toda Obra</h3>
             </div>
             <span class="agency">WPP Production</span>
-            <p>Revisão e padronização de textos em diferentes formatos, com mudanças em tempo real e alto volume de entregas, em parceria com a Hogarth.</p>
             <div class="tags"><span class="tag">Revisão</span><span class="tag">Institucional</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -642,7 +660,6 @@
               <h3>250 anos de Campinas · Personnalité</h3>
             </div>
             <span class="agency">OLIVER Latin America</span>
-            <p>Exposição exclusiva pra clientes Personnalité. Criei o naming, os convites, os e-mails e os textos que acompanharam as obras do artista Lucas Paulucci.</p>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Experiência</span></div>
             <button type="button" class="more open-case">Ver projeto →</button>
           </div>
@@ -651,45 +668,45 @@
         <div class="case reveal">
           <div class="cover" data-gallery="locc-1.jpg,locc-2.jpg" data-title="L'Occitane au Brésil" data-period="Setembro a outubro de 2024" data-desc="Atualização da landing page de revendedoras da L'Occitane au Brésil. O principal desafio foi equilibrar o tom leve e descontraído da comunicação com uma abordagem persuasiva que transmitisse o potencial de ganhos e crescimento dentro da rede. Os textos foram desenvolvidos com foco em despertar desejo, valorizando um portfólio inspirado na natureza brasileira. O resultado é uma página mais envolvente e estratégica." data-credits="Cliente: L'Occitane au Brésil|Entrega: Landing page de revendedoras|Minha participação: Identidade verbal e redação|Período: Setembro a outubro de 2024">
             <img class="inst" src="img/logo-locc.jpg" alt="L'Occitane au Brésil" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>L'Occitane au Brésil</h3>
             </div>
             <span class="agency">L'Occitane au Brésil</span>
-            <p>Atualização da landing page de revendedoras, equilibrando o tom leve da marca com uma abordagem persuasiva sobre potencial de ganhos na rede.</p>
             <div class="tags"><span class="tag">Identidade verbal</span><span class="tag">Landing page</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="ecom-1.jpg,ecom-2.jpg,ecom-3.jpg,ecom-4.jpg,ecom-5.jpg" data-title="Claims para e-commerce" data-period="Maio a julho de 2023 · Outpromo" data-desc="Participação em um projeto envolvendo Gillette Venus, Old Spice, Heinz e Hemmer. Com base nos objetivos de cada marca, criamos claims persuasivos e impactantes usados em vários materiais de e-commerce, como eStores, galerias, páginas de produto e banners de linha, mantendo identidade visual e tom de voz consistentes em todas as plataformas." data-credits="Marcas: Gillette Venus, Old Spice, Heinz e Hemmer|Agência: Outpromo|Entregas: Claims para eStores, galerias, páginas de produto e banners de linha|Minha participação: Redação|Período: Maio a julho de 2023">
             <img class="inst" src="img/logo-outpromo.jpg" alt="integer\outpromo" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>Venus · Old Spice · Heinz · Hemmer</h3>
             </div>
             <span class="agency">Outpromo</span>
-            <p>Claims persuasivos para eStores, galerias, páginas de produto e banners de linha, com identidade e tom de voz consistentes em todas as plataformas.</p>
             <div class="tags"><span class="tag">E-commerce</span><span class="tag">Claims</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
         <div class="case reveal">
           <div class="cover" data-gallery="stb-1.jpg,stb-2.jpg,stb-3.jpg" data-title="STB · Páginas de destinos" data-period="Dezembro de 2022 a março de 2023 · Student Travel Bureau" data-desc="Criação e revisão de conteúdo para 45 páginas de destinos de intercâmbio, com participação em reuniões de alinhamento e pesquisa extensa em diferentes idiomas." data-credits="Cliente: Student Travel Bureau|Entregas: 45 páginas de destinos de intercâmbio|Minha participação: Criação, revisão e pesquisa em diferentes idiomas|Período: Dezembro de 2022 a março de 2023">
             <img class="inst" src="img/logo-stb.jpg" alt="STB Student Travel Bureau" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
               <h3>45 páginas de destinos de intercâmbio</h3>
             </div>
             <span class="agency">Student Travel Bureau</span>
-            <p>Criação e revisão de conteúdo com pesquisa extensa em diferentes idiomas e participação nas reuniões de alinhamento estratégico.</p>
             <div class="tags"><span class="tag">Conteúdo</span><span class="tag">SEO</span><span class="tag">PT / EN / ES</span></div>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -697,6 +714,58 @@
 
         
 
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA -->
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="label">Trajetória</span>
+        <h2>Onde já trabalhei</h2>
+      </div>
+      <div class="jobs">
+        <div class="job reveal">
+          <span class="job-when">set. 2026 – hoje</span>
+          <div class="job-what"><h3>WriteChoice</h3><span class="job-role">Technical Writer</span></div>
+          <p>Documentação técnica em inglês para BSV Blockchain e Rillet, com docs-as-code no GitHub e Mintlify.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">set. 2022 – hoje</span>
+          <div class="job-what"><h3>OLIVER Latin America</h3><span class="job-role">Redatora Pleno</span></div>
+          <p>iHouse do Itaú, com passagens por Personnalité, Uniclass, Varejo, Itaú Empresas, Rede e Itaú BBA. Comecei como Redatora Júnior.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">ago. 2026 – out. 2026</span>
+          <div class="job-what"><h3>PAIM United Creators</h3><span class="job-role">Redatora freelancer</span></div>
+          <p>Campanhas de varejo do Fort Atacadista, de KVs a mídia paga, roteiros e OOH.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">mar. 2026 – ago. 2026</span>
+          <div class="job-what"><h3>Sweety &amp; Co.</h3><span class="job-role">Copywriter e Brand Strategist</span></div>
+          <p>Naming, identidade verbal e textos de divulgação para projetos de branding.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">jan. 2026 – mar. 2026</span>
+          <div class="job-what"><h3>Cadastra</h3><span class="job-role">Redatora freelancer</span></div>
+          <p>Estácio, Wyden e campanhas institucionais da própria agência.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">jun. 2025 – ago. 2026</span>
+          <div class="job-what"><h3>WPP Production · Hogarth</h3><span class="job-role">Redatora Pleno freelancer</span></div>
+          <p>Zurich, Oracle Red Bull Racing, SECOM SP e tradução de roteiros da Mattel.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">abr. 2022 – set. 2022</span>
+          <div class="job-what"><h3>Aconcaia</h3><span class="job-role">Redatora Júnior</span></div>
+          <p>Blog, SEO, e-mails, eBooks e landing pages. A agência se chamava Fluxo na época.</p>
+        </div>
+        <div class="job reveal">
+          <span class="job-when">2021 – 2024</span>
+          <div class="job-what"><h3>Projetos freelance</h3><span class="job-role">Redatora</span></div>
+          <p>L&#39;Occitane au Brésil, Outpromo, Student Travel Bureau, VBPO e outras marcas.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -841,7 +910,7 @@
         lbInfo=document.getElementById('lbInfo'),lbVideos=document.getElementById('lbVideos'),lbDesc=document.getElementById('lbDesc'),lbScroll=document.getElementById('lbScroll');
   document.querySelectorAll('.cover[data-gallery]').forEach(c=>{
     c.addEventListener('click',()=>{
-      const gal=c.dataset.gallery.split(',');
+      const gal=c.dataset.gallery.split(',').filter(Boolean);
       const desc=c.dataset.desc?'<p>'+c.dataset.desc+'</p>':'';
       const ficha=c.dataset.credits?'<div class="ficha"><span class="ficha-t">Ficha técnica</span><dl>'+c.dataset.credits.split('|').map(x=>{const i=x.indexOf(':');return '<dt>'+x.slice(0,i)+'</dt><dd>'+x.slice(i+1).trim()+'</dd>'}).join('')+'</dl></div>':'';
       lbInfo.innerHTML='<h3>'+(c.dataset.title||'')+'</h3>'
