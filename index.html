@@ -199,6 +199,9 @@
   .lb.open{display:block}
   .lb-scroll{position:absolute;inset:0;overflow-y:auto;padding:84px 20px 50px}
   .lb-grid{columns:3 260px;column-gap:16px}
+  .lb-videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px}
+  .lb-videos:empty{display:none}
+  .lb-videos iframe{width:100%;height:640px;border:0;border-radius:12px;background:#fff}
   .lb-grid img{
     width:100%;height:auto;border-radius:12px;margin-bottom:16px;
     display:block;break-inside:avoid;
@@ -444,9 +447,9 @@
       <div class="cases">
 
         <div class="case reveal">
-          <div class="cover" data-gallery="tag-naming-01.jpg,tag-naming-02.jpg,tag-naming-03.jpg,tag-naming-04.jpg,tag-naming-05.jpg,tag-clubes.jpg,tag-tramas.jpg,tag-entrelinhas.jpg,tag-idv-01.jpg,tag-idv-02.jpg,tag-idv-03.jpg,tag-idv-04.jpg,tag-idv-05.jpg,tag-idv-06.jpg" data-title="TAG · Viva entre livros" data-period="2026 · Sweety &amp; Co." data-desc="Depois de 12 anos levando livros pra casa dos assinantes, a TAG queria uma marca que mostrasse tudo o que acontece em volta deles: a curadoria, a revista, o app, os encontros e a comunidade. No rebranding feito pela Sweety &amp; Co., trabalhei em duas frentes. A primeira foi o naming dos clubes, que antes se chamavam Inéditos e Curadoria. A TAG queria nomes que deixassem claro o jeito de ler de cada clube, sem criar hierarquia entre eles e sem usar a palavra &quot;literário&quot;. Pra isso, montamos um sistema em duas camadas, com um termo que organiza os clubes dentro da marca e um nome pra cada clube. Os clubes chegaram ao público como Tag Tramas e Tag Entrelinhas. A segunda frente foi escrever os textos da apresentação de identidade visual, que partiu do conceito Viva entre livros. A nova marca foi lançada em novembro de 2026." data-credits="Projeto: TAG Livros|Contexto: rebranding|Estúdio: Sweety &amp; Co.|Entregas: naming dos clubes e identidade visual (julho de 2026)|Minha participação: naming e redação das apresentações|Lançamento: novembro de 2026">
+          <div class="cover" data-videos="DgLcvcjB8_J,DgIPXYcNAe-" data-gallery="tag-naming-01.jpg,tag-naming-02.jpg,tag-naming-03.jpg,tag-naming-04.jpg,tag-naming-05.jpg,tag-clubes.jpg,tag-tramas.jpg,tag-entrelinhas.jpg,tag-idv-01.jpg,tag-idv-02.jpg,tag-idv-03.jpg,tag-idv-04.jpg,tag-idv-05.jpg,tag-idv-06.jpg" data-title="TAG · Viva entre livros" data-period="2026 · Sweety &amp; Co." data-desc="Depois de 12 anos levando livros pra casa dos assinantes, a TAG queria uma marca que mostrasse tudo o que acontece em volta deles: a curadoria, a revista, o app, os encontros e a comunidade. No rebranding feito pela Sweety &amp; Co., trabalhei em duas frentes. A primeira foi o naming dos clubes, que antes se chamavam Inéditos e Curadoria. A TAG queria nomes que deixassem claro o jeito de ler de cada clube, sem criar hierarquia entre eles e sem usar a palavra &quot;literário&quot;. Pra isso, montamos um sistema em duas camadas, com um termo que organiza os clubes dentro da marca e um nome pra cada clube. Os clubes chegaram ao público como Tag Tramas e Tag Entrelinhas. A segunda frente foi escrever os textos da apresentação de identidade visual, que partiu do conceito Viva entre livros. A nova marca foi lançada em novembro de 2026." data-credits="Projeto: TAG Livros|Contexto: rebranding|Estúdio: Sweety &amp; Co.|Entregas: naming dos clubes e identidade visual (julho de 2026)|Minha participação: naming e redação das apresentações|Lançamento: novembro de 2026">
             <img class="inst" src="img/tag-idv-02.jpg" alt="Aplicações da nova identidade visual da TAG" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver peças e vídeos ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
@@ -776,6 +779,7 @@
   <div class="lb-scroll" id="lbScroll">
     <div class="lb-inner">
       <div class="lb-info" id="lbInfo"></div>
+      <div class="lb-videos" id="lbVideos"></div>
       <div class="lb-grid" id="lbGrid"></div>
     </div>
   </div>
@@ -799,7 +803,7 @@
 
   // galeria em grade
   const lb=document.getElementById('lb'),lbGrid=document.getElementById('lbGrid'),
-        lbInfo=document.getElementById('lbInfo'),lbScroll=document.getElementById('lbScroll');
+        lbInfo=document.getElementById('lbInfo'),lbVideos=document.getElementById('lbVideos'),lbScroll=document.getElementById('lbScroll');
   document.querySelectorAll('.cover[data-gallery]').forEach(c=>{
     c.addEventListener('click',()=>{
       const gal=c.dataset.gallery.split(',');
@@ -808,6 +812,16 @@
         +(c.dataset.desc?'<p>'+c.dataset.desc+'</p>':'')
         +(c.dataset.credits?'<ul class="lb-credits">'+c.dataset.credits.split('|').map(x=>{const i=x.indexOf(':');return '<li><b>'+x.slice(0,i)+'</b>'+x.slice(i+1)+'</li>'}).join('')+'</ul>':'');
       lbGrid.innerHTML='';
+      lbVideos.innerHTML='';
+      if(c.dataset.videos){
+        c.dataset.videos.split(',').forEach(id=>{
+          const f=document.createElement('iframe');
+          f.src='https://www.instagram.com/reel/'+id+'/embed/';
+          f.loading='lazy';f.allowFullscreen=true;f.title=(c.dataset.title||'')+' · vídeo';
+          f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture');
+          lbVideos.appendChild(f);
+        });
+      }
       gal.forEach((g,i)=>{
         const img=document.createElement('img');
         img.src=/^https?:/.test(g)?g:'img/'+g;
