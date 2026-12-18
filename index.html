@@ -190,6 +190,8 @@
   .tag{font-size:.72rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:3px 11px}
   .case a.more{color:var(--green);font-weight:700;font-size:.86rem;text-decoration:none}
   .case a.more:hover{text-decoration:underline}
+  .case button.more{background:none;border:0;padding:0;font-family:inherit;color:var(--green);font-weight:700;font-size:.86rem;cursor:pointer;text-align:left}
+  .case button.more:hover{text-decoration:underline}
 
   /* ---------- lightbox ---------- */
   .lb{
@@ -483,8 +485,7 @@
             <span class="agency">Sweety &amp; Co.</span>
             <p>Rebranding do clube de assinatura de livros da TAG. Participei do naming dos clubes, que hoje se chamam Tag Tramas e Tag Entrelinhas, e escrevi os textos da apresentação de identidade visual.</p>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Branding</span></div>
-            <a class="more" href="https://www.instagram.com/reel/DgLcvcjB8_J/" target="_blank" rel="noopener">Ver vídeo de lançamento →</a>
-            <a class="more" href="https://www.instagram.com/reel/DgIPXYcNAe-/" target="_blank" rel="noopener">Ver vídeo Viva entre livros →</a>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -515,7 +516,7 @@
             <span class="agency">Sweety &amp; Co.</span>
             <p>Linha de cosméticos da Teddy Fresh que leva a energia do streetwear pra beleza. Atuei nos textos de divulgação em inglês e português e em ajustes de identidade verbal.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">PT / EN</span></div>
-            <a class="more" href="https://swt.co/work/teddy-glow" target="_blank" rel="noopener">Ver projeto completo →</a>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -531,7 +532,7 @@
             <span class="agency">Sweety &amp; Co.</span>
             <p>Refrigerante de fruta com ingredientes naturais e um naming que nasce do apelido "gasosa". Escrevi textos de divulgação e participei de ajustes de branding do projeto.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Divulgação</span></div>
-            <a class="more" href="https://swt.co/work/zoza" target="_blank" rel="noopener">Ver projeto completo →</a>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -547,7 +548,7 @@
             <span class="agency">Sweety &amp; Co.</span>
             <p>Skincare alemão de origem marinha, com um sistema visual que traduz o equilíbrio do oceano. Atuei nos textos de divulgação e em ajustes de identidade verbal.</p>
             <div class="tags"><span class="tag">Branding</span><span class="tag">Identidade verbal</span></div>
-            <a class="more" href="https://swt.co/work/salted" target="_blank" rel="noopener">Ver projeto completo →</a>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -889,6 +890,9 @@
   let tx=null;
   zoom.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
   zoom.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)moveZoom(dx<0?1:-1);tx=null;});
+  document.querySelectorAll('.open-case').forEach(b=>b.addEventListener('click',()=>{
+    const cv=b.closest('.case').querySelector('.cover[data-gallery]'); if(cv)cv.click();
+  }));
   function closeLb(){lbVideos.querySelectorAll('video').forEach(v=>v.pause());lb.classList.remove('open');document.body.style.overflow='';}
   document.getElementById('lbClose').addEventListener('click',closeLb);
   lb.addEventListener('click',e=>{if(e.target===lb||e.target===lbScroll)closeLb()});
