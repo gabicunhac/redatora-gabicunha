@@ -206,6 +206,10 @@
   .lb-videos{max-width:900px}
   .lb-videos video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
   .lb-videos video.vertical{aspect-ratio:9/16;max-width:340px}
+  .lb-top.side{display:grid;grid-template-columns:320px 1fr;gap:36px;align-items:center;max-width:980px;margin-bottom:28px}
+  .lb-top.side .lb-videos{margin-bottom:0}
+  .lb-top.side .lb-desc{margin-bottom:0}
+  @media(max-width:760px){.lb-top.side{grid-template-columns:1fr;gap:20px}.lb-top.side .lb-videos video{margin:0 auto}}
   .lb-desc{margin-top:0}
   .lb-desc.cols{max-width:980px;display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
   .ficha{border:1px solid rgba(248,243,236,.2);border-radius:14px;padding:18px 20px}
@@ -628,7 +632,7 @@
         </div>
 
         <div class="case reveal">
-          <div class="cover" data-video="video/voo-das-andorinhas.mp4" data-poster="img/expo-video-poster.jpg" data-vertical="1" data-gallery="expo-3.jpg,expo-1.jpg,expo-2.jpg" data-title="O Voo das Andorinhas" data-period="Agosto de 2024 · OLIVER Latin America" data-desc="A exposição O Voo das Andorinhas foi criada para celebrar os 250 anos de Campinas no Investment Center Campinas, em uma ação exclusiva para clientes Itaú Personnalité. Fui responsável pela criação do nome, a escrita dos convites, dos e-mails e dos textos que acompanharam as obras do artista Lucas Paulucci, garantindo uma experiência coerente do começo ao fim.">
+          <div class="cover" data-video="video/voo-das-andorinhas.mp4" data-poster="img/expo-video-poster.jpg" data-vertical="1" data-gallery="expo-3.jpg,expo-1.jpg,expo-2.jpg,expo-4.jpg" data-title="O Voo das Andorinhas" data-period="Agosto de 2024 · OLIVER Latin America" data-desc="A exposição O Voo das Andorinhas foi criada para celebrar os 250 anos de Campinas no Investment Center Campinas, em uma ação exclusiva para clientes Itaú Personnalité. Fui responsável pela criação do nome, a escrita dos convites, dos e-mails e dos textos que acompanharam as obras do artista Lucas Paulucci, garantindo uma experiência coerente do começo ao fim.">
             <img src="img/cover-expo.jpg" alt="Obra da exposição O Voo das Andorinhas" loading="lazy">
             <span class="hint">Ver projeto ↗</span>
           </div>
@@ -806,8 +810,10 @@
   <div class="lb-scroll" id="lbScroll">
     <div class="lb-inner">
       <div class="lb-info" id="lbInfo"></div>
-      <div class="lb-videos" id="lbVideos"></div>
-      <div class="lb-info lb-desc" id="lbDesc"></div>
+      <div class="lb-top" id="lbTop">
+        <div class="lb-videos" id="lbVideos"></div>
+        <div class="lb-info lb-desc" id="lbDesc"></div>
+      </div>
       <div class="lb-grid" id="lbGrid"></div>
     </div>
   </div>
@@ -840,6 +846,7 @@
       lbInfo.innerHTML='<h3>'+(c.dataset.title||'')+'</h3>'
         +(c.dataset.period?'<span class="lb-period">'+c.dataset.period+'</span>':'');
       lbDesc.className='lb-info lb-desc'+(ficha?' cols':'');
+      document.getElementById('lbTop').classList.toggle('side',!!c.dataset.vertical);
       lbDesc.innerHTML=ficha?'<div>'+desc+'</div>'+ficha:desc;
       lbGrid.innerHTML='';
       lbVideos.innerHTML='';
