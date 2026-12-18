@@ -203,7 +203,13 @@
   .lb-videos:empty,.lb-desc:empty{display:none}
   .lb-videos{max-width:640px}
   .lb-desc{margin-top:0}
-  .lb-grid.single{columns:1;max-width:900px}
+  .lb-desc.cols{max-width:980px;display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
+  .ficha{border:1px solid rgba(248,243,236,.2);border-radius:14px;padding:18px 20px}
+  .ficha-t{display:block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--marker);margin-bottom:12px}
+  .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0}
+  .ficha dt{color:#fff;font-size:.84rem;font-weight:700}
+  .ficha dd{color:#D8CCC3;font-size:.84rem;margin:0}
+  @media(max-width:760px){.lb-desc.cols{grid-template-columns:1fr;gap:20px}}
   .lb-grid img{cursor:zoom-in}
   .zoom{position:fixed;inset:0;z-index:120;display:none;background:rgba(15,10,8,.96);overflow:auto;cursor:zoom-out;padding:60px 20px}
   .zoom.open{display:block}
@@ -455,7 +461,7 @@
       <div class="cases">
 
         <div class="case reveal">
-          <div class="cover" data-layout="single" data-videos="DgIPXYcNAe-" data-gallery="tag-z1-requisitos.jpg,tag-z2-dois-jeitos.jpg,tag-z3-camada01.jpg,tag-z4-defesa.jpg,tag-clubes.jpg,tag-z6-identidade.jpg,tag-z7-viva-entre-livros.jpg" data-title="TAG · Viva entre livros" data-period="2026 · Sweety &amp; Co." data-desc="Depois de 12 anos levando livros pra casa dos assinantes, a TAG queria uma marca que mostrasse tudo o que acontece em volta deles: a curadoria, a revista, o app, os encontros e a comunidade. No rebranding feito pela Sweety &amp; Co., trabalhei em duas frentes. A primeira foi o naming dos clubes, que antes se chamavam Inéditos e Curadoria. A TAG queria nomes que deixassem claro o jeito de ler de cada clube, sem criar hierarquia entre eles e sem usar a palavra &quot;literário&quot;. Pra isso, montamos um sistema em duas camadas, com um termo que organiza os clubes dentro da marca e um nome pra cada clube. Os clubes chegaram ao público como Tag Tramas e Tag Entrelinhas. A segunda frente foi escrever os textos da apresentação de identidade visual, que partiu do conceito Viva entre livros. A nova marca foi lançada em novembro de 2026." data-credits="Projeto: TAG Livros|Contexto: rebranding|Estúdio: Sweety &amp; Co.|Entregas: naming dos clubes e identidade visual (julho de 2026)|Minha participação: naming e redação das apresentações|Lançamento: novembro de 2026">
+          <div class="cover" data-videos="DgIPXYcNAe-" data-gallery="tag-idv-02.jpg,tag-z6-identidade.jpg,tag-idv-03.jpg,tag-clubes.jpg,tag-tramas.jpg,tag-entrelinhas.jpg,tag-idv-04.jpg,tag-idv-05.jpg,tag-z7-viva-entre-livros.jpg" data-title="TAG · Viva entre livros" data-period="2026 · Sweety &amp; Co." data-desc="Depois de 12 anos levando livros pra casa dos assinantes, a TAG queria uma marca que mostrasse tudo o que acontece em volta deles. No rebranding feito pela Sweety &amp; Co., participei do naming dos clubes, que antes se chamavam Inéditos e Curadoria e hoje são Tag Tramas e Tag Entrelinhas. O desafio era deixar claro o jeito de ler de cada um, sem colocar um clube acima do outro. Também escrevi os textos da apresentação de identidade visual, construída a partir do conceito Viva entre livros." data-credits="Cliente: TAG Livros|Estúdio: Sweety &amp; Co.|Projeto: Rebranding|Minha participação: Naming dos clubes e redação|Ano: 2026|Lançamento: Novembro de 2026">
             <img class="inst" src="img/tag-idv-02.jpg" alt="Aplicações da nova identidade visual da TAG" loading="lazy">
             <span class="hint">Ver projeto ↗</span>
           </div>
@@ -817,13 +823,11 @@
     c.addEventListener('click',()=>{
       const gal=c.dataset.gallery.split(',');
       const desc=c.dataset.desc?'<p>'+c.dataset.desc+'</p>':'';
-      const hasVid=!!c.dataset.videos;
-      lbDesc.innerHTML=hasVid?desc:'';
-      lbGrid.classList.toggle('single',c.dataset.layout==='single');
+      const ficha=c.dataset.credits?'<div class="ficha"><span class="ficha-t">Ficha técnica</span><dl>'+c.dataset.credits.split('|').map(x=>{const i=x.indexOf(':');return '<dt>'+x.slice(0,i)+'</dt><dd>'+x.slice(i+1).trim()+'</dd>'}).join('')+'</dl></div>':'';
       lbInfo.innerHTML='<h3>'+(c.dataset.title||'')+'</h3>'
-        +(c.dataset.period?'<span class="lb-period">'+c.dataset.period+'</span>':'')
-        +(hasVid?'':desc)
-        +(c.dataset.credits?'<ul class="lb-credits">'+c.dataset.credits.split('|').map(x=>{const i=x.indexOf(':');return '<li><b>'+x.slice(0,i)+'</b>'+x.slice(i+1)+'</li>'}).join('')+'</ul>':'');
+        +(c.dataset.period?'<span class="lb-period">'+c.dataset.period+'</span>':'');
+      lbDesc.className='lb-info lb-desc'+(ficha?' cols':'');
+      lbDesc.innerHTML=ficha?'<div>'+desc+'</div>'+ficha:desc;
       lbGrid.innerHTML='';
       lbVideos.innerHTML='';
       if(c.dataset.videos){
