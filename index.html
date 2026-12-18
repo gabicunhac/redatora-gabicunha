@@ -205,6 +205,7 @@
   .lb-videos:empty,.lb-desc:empty{display:none}
   .lb-videos{max-width:900px}
   .lb-videos video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+  .lb-videos video.vertical{aspect-ratio:9/16;max-width:340px}
   .lb-desc{margin-top:0}
   .lb-desc.cols{max-width:980px;display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:start}
   .ficha{border:1px solid rgba(248,243,236,.2);border-radius:14px;padding:18px 20px}
@@ -627,9 +628,9 @@
         </div>
 
         <div class="case reveal">
-          <div class="cover" data-gallery="expo-3.jpg,expo-1.jpg,expo-2.jpg" data-title="O Voo das Andorinhas" data-period="Agosto de 2024 · OLIVER Latin America" data-desc="A exposição O Voo das Andorinhas foi criada para celebrar os 250 anos de Campinas no Investment Center Campinas, em uma ação exclusiva para clientes Itaú Personnalité. Fui responsável pela criação do nome, a escrita dos convites, dos e-mails e dos textos que acompanharam as obras do artista Lucas Paulucci, garantindo uma experiência coerente do começo ao fim.">
+          <div class="cover" data-video="video/voo-das-andorinhas.mp4" data-poster="img/expo-video-poster.jpg" data-vertical="1" data-gallery="expo-3.jpg,expo-1.jpg,expo-2.jpg" data-title="O Voo das Andorinhas" data-period="Agosto de 2024 · OLIVER Latin America" data-desc="A exposição O Voo das Andorinhas foi criada para celebrar os 250 anos de Campinas no Investment Center Campinas, em uma ação exclusiva para clientes Itaú Personnalité. Fui responsável pela criação do nome, a escrita dos convites, dos e-mails e dos textos que acompanharam as obras do artista Lucas Paulucci, garantindo uma experiência coerente do começo ao fim.">
             <img src="img/cover-expo.jpg" alt="Obra da exposição O Voo das Andorinhas" loading="lazy">
-            <span class="hint">Ver peças ↗</span>
+            <span class="hint">Ver projeto ↗</span>
           </div>
           <div class="case-body">
             <div class="case-top">
@@ -638,7 +639,7 @@
             <span class="agency">OLIVER Latin America</span>
             <p>Exposição exclusiva pra clientes Personnalité. Criei o naming, os convites, os e-mails e os textos que acompanharam as obras do artista Lucas Paulucci.</p>
             <div class="tags"><span class="tag">Naming</span><span class="tag">Experiência</span></div>
-            <a class="more" href="https://www.instagram.com/p/C-Ih1hoOy9Q/?__d=1" target="_blank" rel="noopener">Ver vídeo da exposição →</a>
+            <button type="button" class="more open-case">Ver projeto →</button>
           </div>
         </div>
 
@@ -846,6 +847,7 @@
         const v=document.createElement('video');
         v.src=c.dataset.video;v.controls=true;v.playsInline=true;v.preload='metadata';
         if(c.dataset.poster)v.poster=c.dataset.poster;
+        if(c.dataset.vertical)v.classList.add('vertical');
         lbVideos.appendChild(v);
       }
       if(c.dataset.videos){
