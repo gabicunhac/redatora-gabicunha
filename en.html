@@ -132,7 +132,8 @@
   /* ---------- sections ---------- */
   section{padding:88px 0}
   #escrita{padding-bottom:40px}
-  #sobre{padding-top:56px}
+  #sobre{padding-top:72px;background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #sobre .fact{background:#fff}
   .sec-head{margin-bottom:48px}
   .sec-head h2{
     font-family:'Fraunces',serif;font-weight:600;
@@ -160,7 +161,7 @@
 
   /* ---------- projetos ---------- */
   #projetos{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .case{
     background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius);
     overflow:hidden;display:flex;flex-direction:column;
@@ -168,7 +169,7 @@
   }
   .case:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(33,23,18,.12)}
   .cover{
-    height:190px;position:relative;overflow:hidden;
+    height:160px;position:relative;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
   }
   .cover[data-gallery]{cursor:pointer}
@@ -187,9 +188,9 @@
     opacity:0;transition:opacity .25s;pointer-events:none;
   }
   .case:hover .cover .hint{opacity:1}
-  .case-body{padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .case-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
   .case-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-  .case h3{font-family:'Fraunces',serif;font-size:1.18rem;font-weight:600;line-height:1.25}
+  .case h3{font-family:'Fraunces',serif;font-size:1.04rem;font-weight:600;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .agency{
     font-size:.72rem;font-weight:700;letter-spacing:.07em;
     text-transform:uppercase;color:var(--green);
@@ -197,7 +198,8 @@
   .period{font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--gray);white-space:nowrap;text-transform:uppercase}
   .case p{font-size:.9rem;color:var(--gray)}
   .tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}
-  .tag{font-size:.72rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:3px 11px}
+  .tag{font-size:.66rem;font-weight:700;color:var(--green);border:1px solid var(--green);border-radius:999px;padding:2px 9px}
+  .tags{gap:5px!important}
   .case a.more{color:var(--green);font-weight:700;font-size:.86rem;text-decoration:none}
   .case a.more:hover{text-decoration:underline}
   .case button.more{background:none;border:0;padding:0;font-family:inherit;color:var(--green);font-weight:700;font-size:.86rem;cursor:pointer;text-align:left}
@@ -329,6 +331,8 @@
   .fact:hover{border-color:var(--green);background:var(--marker)}
   .certs{display:flex;flex-wrap:wrap;gap:9px}
   .certs .fact{font-size:.8rem;padding:7px 14px;background:var(--paper);text-decoration:none;color:var(--ink);cursor:pointer}
+  .bio-h{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;margin:34px 0 14px}
+  .bio .certs{display:flex;flex-wrap:wrap;gap:10px}
   .edu-compact{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
   .edu-compact h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;margin-bottom:18px}
   .edu-line{
@@ -371,13 +375,14 @@
   @media(max-width:920px){
     .hero-grid{grid-template-columns:1fr;gap:44px}
     .hero-photo{justify-self:start}
-    .cases{grid-template-columns:1fr 1fr}
+    .cases{grid-template-columns:1fr 1fr 1fr}
     #sobre .about-grid{grid-template-columns:1fr;gap:40px}
     .rows{grid-template-columns:1fr}
     .row{border-right:none;border-bottom:1px solid var(--line);padding:30px 6px}
     .row:last-child{border-bottom:none}
   }
   @media(max-width:680px){
+    .cases{grid-template-columns:1fr 1fr}
     .nav ul{
       display:none;position:absolute;top:64px;left:0;right:0;
       background:var(--paper);flex-direction:column;gap:0;
@@ -403,7 +408,6 @@
     <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <ul id="menu">
       <li><a class="link" href="#projetos">Projects</a></li>
-      <li><a class="link" href="#experiencia">Experience</a></li>
       <li><a class="link" href="#escrita">Writing</a></li>
       <li><a class="link" href="#sobre">About</a></li>
       <li><a class="link" href="#contato">Contact</a></li>
@@ -718,58 +722,6 @@
     </div>
   </section>
 
-  <!-- EXPERIENCIA -->
-  <section id="experiencia">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="label">Career</span>
-        <h2>Where I've worked</h2>
-      </div>
-      <div class="jobs">
-        <div class="job reveal">
-          <span class="job-when">Sep 2026 – present</span>
-          <div class="job-what"><h3>WriteChoice</h3><span class="job-role">Technical Writer</span></div>
-          <p>Developer documentation in English for BSV Blockchain and Rillet, using docs-as-code with GitHub and Mintlify.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Sep 2022 – present</span>
-          <div class="job-what"><h3>OLIVER Latin America</h3><span class="job-role">Mid-level Copywriter</span></div>
-          <p>Itaú's in-house agency, working across Personnalité, Uniclass, Retail, Itaú Empresas, Rede and Itaú BBA. I started as a Junior Copywriter.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Aug 2026 – Oct 2026</span>
-          <div class="job-what"><h3>PAIM United Creators</h3><span class="job-role">Freelance Copywriter</span></div>
-          <p>Retail campaigns for Fort Atacadista, from key visuals to paid media, scripts and OOH.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Mar 2026 – Aug 2026</span>
-          <div class="job-what"><h3>Sweety &amp; Co.</h3><span class="job-role">Copywriter and Brand Strategist</span></div>
-          <p>Naming, verbal identity and launch copy for branding projects.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Jan 2026 – Mar 2026</span>
-          <div class="job-what"><h3>Cadastra</h3><span class="job-role">Freelance Copywriter</span></div>
-          <p>Estácio, Wyden and the agency's own corporate campaigns.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Jun 2025 – Aug 2026</span>
-          <div class="job-what"><h3>WPP Production · Hogarth</h3><span class="job-role">Freelance Mid-level Copywriter</span></div>
-          <p>Zurich, Oracle Red Bull Racing, SECOM SP and script translation for Mattel.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">Apr 2022 – Sep 2022</span>
-          <div class="job-what"><h3>Aconcaia</h3><span class="job-role">Junior Copywriter</span></div>
-          <p>Blog posts, SEO, emails, eBooks and landing pages. The agency was called Fluxo at the time.</p>
-        </div>
-        <div class="job reveal">
-          <span class="job-when">2021 – 2024</span>
-          <div class="job-what"><h3>Freelance projects</h3><span class="job-role">Copywriter</span></div>
-          <p>L&#39;Occitane au Brésil, Outpromo, Student Travel Bureau, VBPO and other brands.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ESCRITA -->
   <section id="escrita">
     <div class="wrap">
@@ -827,9 +779,47 @@
             <span class="fact">📚 Always with a book (or my Kindle) nearby</span>
             <span class="fact">✈️ Traveler in the making</span>
           </div>
+          <h3 class="bio-h">Certifications</h3>
+          <div class="certs">
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Branding ↗</a>
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">AI Governance ↗</a>
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Technical Writing ↗</a>
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Copywriting ↗</a>
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">SEO and Content Marketing ↗</a>
+            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Small Business Entrepreneurship ↗</a>
+          </div>
         </div>
         <div class="edu-compact reveal">
-          <h3>Education</h3>
+          <h3>Experience</h3>
+          <div class="edu-line">
+            <div><strong>WriteChoice</strong><small>Technical Writer</small></div>
+            <span class="year">current</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>OLIVER Latin America</strong><small>Mid-level Copywriter · Itaú</small></div>
+            <span class="year">current</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>PAIM United Creators</strong><small>Freelance Copywriter</small></div>
+            <span class="year">3 months</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>Sweety &amp; Co.</strong><small>Copywriter and Brand Strategist</small></div>
+            <span class="year">6 months</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>Cadastra</strong><small>Freelance Copywriter</small></div>
+            <span class="year">3 months</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>WPP Production · Hogarth</strong><small>Freelance Mid-level Copywriter</small></div>
+            <span class="year">1 year 3 months</span>
+          </div>
+          <div class="edu-line">
+            <div><strong>Aconcaia</strong><small>Junior Copywriter</small></div>
+            <span class="year">6 months</span>
+          </div>
+          <h3 style="margin-top:26px">Education</h3>
           <div class="edu-line">
             <div><strong>Bachelor's in Marketing</strong><small>Senac RS</small></div>
             <span class="year">2025</span>
@@ -841,15 +831,6 @@
           <div class="edu-line">
             <div><strong>Doctor of Veterinary Medicine</strong><small>UniRitter</small></div>
             <span class="year">2020</span>
-          </div>
-          <h3 style="margin-top:26px">Certifications</h3>
-          <div class="certs">
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Branding ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">AI Governance ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Technical Writing ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Copywriting ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">SEO and Content Marketing ↗</a>
-            <a class="fact" href="https://www.linkedin.com/in/gabriela-cunha-494979110/details/certifications/" target="_blank" rel="noopener">Small Business Entrepreneurship ↗</a>
           </div>
         </div>
       </div>
